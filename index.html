@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>마인크래프트 길드원 관리</title>
+  <link rel="stylesheet" href="styles.css">
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>마인크래프트 길드원 관리</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>길드원 관리 프로그램</h1>
+
+  <div class="form">
+    <input type="text" id="ign" placeholder="마크 닉네임" required>
+    <input type="text" id="main_char" placeholder="주캐릭 이름">
+    <input type="date" id="start_date" required>
+    <input type="number" id="play_days" placeholder="플레이 일수" min="0">
+    <input type="number" id="play_hours" placeholder="플레이 시간 (시간)" min="0">
+    <input type="text" id="guild_role" placeholder="길드 내 위치" value="일반길드원">
+    <textarea id="notes" placeholder="메모"></textarea>
+
+    <div id="jobList"></div>
+<button type="button" onclick="addJobRow()">+ 직업 추가</button>
+    <button onclick="addMember()">길드원 추가</button>
+  </div>
+
+  <table id="memberTable">
+	  <thead>
+		<tr>
+		  <th>프로필</th><th>닉네임</th><th>주캐</th><th>시작일</th><th>플레이시간</th>
+		  <th>최고 전투력</th><th>접속률</th><th>직업 정보</th><th>위치</th><th>최근 수정</th><th>수정</th><th>삭제</th>
+		</tr>
+	  </thead>
+	  <tbody></tbody>
+	</table>
+	<div id="editModal" class="modal" style="display: none;">
+	  <div class="modal-content">
+		<h2>길드원 수정</h2>
+		<div class="form">
+		  <input type="hidden" id="edit_id">
+		  <input type="text" id="edit_ign" placeholder="마크 닉네임" required>
+		  <input type="text" id="edit_main_char" placeholder="주캐릭 이름">
+		  <input type="date" id="edit_start_date" required>
+		  <input type="number" id="edit_play_days" placeholder="플레이 일수" min="0">
+		  <input type="number" id="edit_play_hours" placeholder="플레이 시간 (시간)" min="0">
+		  <input type="text" id="edit_guild_role" placeholder="길드 내 위치">
+		  <textarea id="edit_notes" placeholder="메모"></textarea>
+		  <div id="edit_jobList"></div>
+		  <button type="button" onclick="addEditJobRow()">+ 직업 추가</button>
+		  <div style="margin-top: 15px;">
+			<button onclick="saveEdit()" style="background: #27ae60;">저장</button>
+			<button onclick="closeEditModal()" style="background: #95a5a6;">취소</button>
+		  </div>
+		</div>
+	  </div>
+	</div>
+  <script src="renderer.js"></script>
+</body>
+</html>

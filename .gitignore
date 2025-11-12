@@ -1,0 +1,7 @@
+node_modules/
+dist/
+db/
+avatars/
+*.log
+.DS_Store
+.env" > .gitignore
