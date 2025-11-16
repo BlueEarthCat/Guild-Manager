@@ -24,3 +24,16 @@ git clone https://github.com/본인아이디/guild-manager.git
 cd guild-manager
 npm install
 npm start
+
+## 데이터 저장소 변경
+
+이 프로그램은 데이터베이스 대신 파일 기반 저장소로 전환되었습니다. 모든 데이터는 프로젝트 루트의 `data/guild.json` 파일에 JSON 형태로 저장됩니다.
+
+- 아바타 이미지: `avatars/` 폴더
+- 데이터 파일: `data/guild.json` (자동 생성 및 초기화)
+
+직업 템플릿은 기본값으로 `매화검수, 프리스트, 주술사, 뱀파이어헌터, 리퍼`가 자동 추가됩니다.
+
+### 마이그레이션
+
+기존에 SQLite DB(`db/guild.db`)를 사용하던 버전에서 본 파일 기반 저장소로 전환한 경우, 현재 자동 마이그레이션 로직은 제공하지 않습니다. 기존 데이터를 유지하려면 수동으로 `db` 폴더의 데이터를 추출하여 `data/guild.json` 구조로 변환 후 저장하세요.

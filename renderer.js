@@ -101,14 +101,14 @@ async function loadJobs() {
   try {
     availableJobs = await window.api.getJobs();
     if (availableJobs.length === 0) {
-      console.warn('직업 목록이 비어있습니다. DB 확인 필요.');
+    console.warn('직업 목록이 비어있습니다. 데이터 파일을 확인하세요.');
       availableJobs = ['매화검수', '프리스트', '주술사', '뱀파이어헌터', '리퍼']; // fallback
     }
     renderJobInputs();
     console.log('직업 로드 완료:', availableJobs);
   } catch (err) {
     console.error('직업 로드 실패:', err);
-    alert('직업 목록을 불러오지 못했습니다. DB를 확인하세요.');
+  alert('직업 목록을 불러오지 못했습니다. 데이터 파일을 확인하세요.');
   }
 }
 
